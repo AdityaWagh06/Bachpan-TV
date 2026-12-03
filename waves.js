@@ -1,4 +1,4 @@
-// Background: a flowing 3D wave mesh (lines in perspective) drawn on a fixed canvas.
+// Background: a faint silver 3D wave mesh (lines in perspective) drawn on a fixed canvas.
 (() => {
   const c = document.getElementById('waves'), g = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,12 +19,10 @@
   function draw(time) {
     g.clearRect(0, 0, w, h);
     const horizon = h * 0.38, fov = h * 0.9;
-    const grad = g.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, '#ff8a3d'); grad.addColorStop(.5, '#e3a33f'); grad.addColorStop(1, '#8b5cf6');
-    g.strokeStyle = grad;
+    g.strokeStyle = '#fff';
     for (let j = rows - 1; j >= 0; j--) {          // far rows first
       const z = 1 + j * 0.28;                       // depth
-      g.globalAlpha = Math.max(0, 0.8 - j / rows * 0.7);
+      g.globalAlpha = Math.max(0, 0.22 - j / rows * 0.2);
       g.lineWidth = Math.max(0.6, 1.6 - j * 0.04);
       g.beginPath();
       for (let i = 0; i <= cols; i++) {
