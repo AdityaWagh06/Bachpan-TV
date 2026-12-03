@@ -70,15 +70,43 @@ function card(v, ci, vi) {
   b.onclick = () => { unmute(); tune(ci, vi); $('screen').scrollIntoView({ block: 'center' }); };
   return b;
 }
+// Wraps a card row with arrow buttons, edge fades and a thin progress line (no scrollbar)
+function rail(row) {
+  const wrap = document.createElement('div'), track = document.createElement('div');
+  wrap.className = 'rail';
+  track.className = 'rail-track';
+  track.innerHTML = '<i></i>';
+  const btn = (cls, label, dir) => {
+    const b = document.createElement('button');
+    b.className = 'rail-btn ' + cls; b.ariaLabel = label; b.textContent = dir > 0 ? '→' : '←';
+    b.onclick = () => row.scrollBy({ left: dir * row.clientWidth * 0.85, behavior: 'smooth' });
+    return b;
+  };
+  const update = () => {
+    const max = row.scrollWidth - row.clientWidth;
+    wrap.classList.toggle('mid', row.scrollLeft > 4 && row.scrollLeft < max - 4);
+    wrap.classList.toggle('end', max > 0 && row.scrollLeft >= max - 4);
+    const bar = track.firstChild;
+    bar.style.width = (row.clientWidth / row.scrollWidth * 100) + '%';
+    bar.style.marginLeft = (row.scrollLeft / row.scrollWidth * 100) + '%';
+  };
+  row.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  requestAnimationFrame(update);
+  wrap.append(btn('prev', 'Scroll left', -1), row, btn('next', 'Scroll right', 1));
+  const frag = document.createDocumentFragment();
+  frag.append(wrap, track);
+  return frag;
+}
 function buildCards() {
   channels[0].videos.forEach((v, vi) => $('hits').append(card(v, 0, vi)));
   channels.slice(1).forEach((c, i) => {
     const h = document.createElement('h3'), row = document.createElement('div');
-    h.innerHTML = `<b>CH ${c.num}</b> · `;
+    h.innerHTML = `<b>CH ${String(c.num).padStart(2, "0")}</b>`;
     h.append(c.name);
     row.className = 'cards row';
     c.videos.forEach((v, vi) => row.append(card(v, i + 1, vi)));
-    $('more').append(h, row);
+    $('more').append(h, rail(row));
   });
   channels.forEach(c => {
     const b = document.createElement('button');

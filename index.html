@@ -8,6 +8,9 @@
   <meta property="og:title" content="Bachpan TV · Remember these?">
   <meta property="og:description" content="Takeshi's Castle, Man vs Wild, Doraemon, Shinchan, Oggy, Shaktimaan. Flip the channel.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+  <!-- Bunny Fonts: privacy-friendly Google Fonts mirror (no cookies, no IP logging) -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:500,600,600i|instrument-sans:400,500,600|vt323:400&display=swap">
   <link rel="stylesheet" href="style.css">
   <!-- Vercel Web Analytics: cookieless visitor count, turn it on in the Vercel dashboard (404s harmlessly elsewhere) -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -15,15 +18,16 @@
 </head>
 <body>
   <nav class="top">
-    <span class="logo">📺 Bachpan TV</span>
+    <span class="logo"><i class="logo-dot"></i>Bachpan TV</span>
     <!-- Support link (the footer button copies it) -->
     <a class="coffee" id="coffee" href="https://razorpay.me/@Aditya" target="_blank" rel="noopener">☕ Buy me a coffee</a>
   </nav>
 
   <main>
     <header class="hero">
-      <h1>Remember these?</h1>
-      <p>Takeshi's Castle. Man vs Wild. Doraemon. Shinchan. Oggy. Shaktimaan.<br>Your childhood TV is on. Flip the channel.</p>
+      <p class="eyebrow"><i class="live"></i> On air now · 7 channels · 70+ shows</p>
+      <h1>Remember <em>these?</em></h1>
+      <p class="lede">Takeshi's Castle. Man vs Wild. Doraemon. Shinchan. Oggy. Shaktimaan.<br>Your childhood TV is on. Flip the channel.</p>
     </header>
 
     <div class="set">
@@ -36,7 +40,7 @@
             <div class="osd-ch" id="osdCh">CH 01</div>
             <div class="osd-show" id="osdShow"></div>
           </div>
-          <button class="sound" id="sound" hidden><span>🔊 Tap for sound</span></button>
+          <button class="sound" id="sound" hidden><span>Tap for sound</span></button>
           <button class="power-on" id="powerOn" hidden><span>▶</span> Turn on the TV</button>
         </div>
         <div class="tv-bottom">
@@ -56,19 +60,21 @@
           <button id="chUp" title="Channel up (↑)">CH ▲</button>
           <button id="chDown" title="Channel down (↓)">CH ▼</button>
         </div>
-        <button id="flip" class="r-big" title="Next show (→)">Flip ⏭</button>
-        <button id="surprise" class="r-big r-red" title="Surprise me (S)">🎲 Surprise me</button>
+        <button id="flip" class="r-big" title="Next show (→)">Next show →</button>
+        <button id="surprise" class="r-big r-accent" title="Surprise me (S)">Surprise me</button>
       </div>
     </div>
 
     <p class="caption" id="caption"></p>
 
     <section>
+      <p class="label">Fan favourites</p>
       <h2>The ones everyone remembers</h2>
       <div class="cards hits" id="hits"></div>
     </section>
 
     <section>
+      <p class="label">Keep flipping</p>
       <h2>More channels</h2>
       <div id="more"></div>
     </section>
