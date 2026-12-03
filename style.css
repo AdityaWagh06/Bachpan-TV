@@ -46,10 +46,10 @@ button { font-family: inherit; }
 
 /* ---------- navbar ---------- */
 .top {
-  position: sticky; top: 0; z-index: 20;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20; /* floats over the photo */
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 12px 24px;
-  background: rgba(0, 0, 0, .55); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: rgba(0, 0, 0, .35); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
   border-bottom: 1px solid var(--line);
 }
 .logo { display: flex; align-items: center; gap: 10px; white-space: nowrap; font: 600 19px var(--serif); letter-spacing: -.01em; }
@@ -65,27 +65,31 @@ button { font-family: inherit; }
 .coffee:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 /* ---------- hero ---------- */
-.hero { text-align: center; padding: 56px 0 34px; }
+/* sits on the wall of the photo, above the TV */
+.hero { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding: 96px 24px 0; text-align: center; pointer-events: none; }
 .hero h1 {
-  margin: 0 auto; max-width: 900px; font: 600 clamp(40px, 7.5vw, 84px)/1 var(--serif); text-wrap: balance;
-  letter-spacing: -.035em; color: var(--text);
+  margin: 0 auto; max-width: 900px; font: 600 clamp(36px, 5.6vw, 76px)/1 var(--serif); text-wrap: balance;
+  letter-spacing: -.035em; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.55);
 }
-.hero h1 em { font-style: italic; font-weight: 500; color: var(--muted); }
-.lede { margin: 20px auto 0; max-width: 620px; font-size: clamp(15px, 2vw, 18px); color: var(--muted); }
+.hero h1 em { font-style: italic; font-weight: 500; color: rgba(255,255,255,.78); }
+.lede { margin: 14px auto 0; max-width: 620px; font-size: clamp(14px, 1.6vw, 17px); color: rgba(255,255,255,.82); text-shadow: 0 1px 12px rgba(0,0,0,.7); }
 
 /* ---------- the room + TV ---------- */
 /* Full-bleed window onto the photo, zoomed so the TV sits in the middle.
    --z = zoom; the stage is translated so the TV centre (51.4%, 50%) lands in the window centre. */
 .scene {
-  --z: 1.55;
+  --z: 1.55; --ty: 60%; /* --ty = how far down the TV centre sits, leaving wall for the title */
   position: relative; overflow: hidden;
   width: 100vw; margin-left: calc(50% - 50vw);
-  aspect-ratio: 16 / 9; max-height: 82vh; min-height: 320px;
+  aspect-ratio: 16 / 10; max-height: 94vh; min-height: 480px;
   background: #1b1a17;
-  box-shadow: 0 0 0 1px var(--line);
 }
+/* darken the top for the title, fade the bottom into the page */
+.scene::before, .scene::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.scene::before { top: 0; height: 42%; background: linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.35) 55%, transparent); }
+.scene::after { bottom: 0; height: 16%; background: linear-gradient(transparent, var(--bg)); }
 .stage {
-  position: absolute; left: 50%; top: 50%;
+  position: absolute; left: 50%; top: var(--ty);
   width: calc(var(--z) * 100%); aspect-ratio: 1672 / 941;
   transform: translate(-51.4%, -50%);
 }
@@ -243,9 +247,11 @@ footer { text-align: center; padding: 80px 24px 56px; margin-top: 40px; }
   .top { padding: 10px 16px; }
   .logo { font-size: 17px; }
   .top .coffee { padding: 8px 14px; font-size: 13px; }
-  .hero { padding: 36px 0 24px; }
+  .hero { padding: 76px 16px 0; }
+  .lede { font-size: 13px; margin-top: 10px; }
+  .lede .more { display: none; }
   /* phone: a taller window, zoomed in so the TV is big enough to watch */
-  .scene { --z: 3.4; aspect-ratio: 4 / 5; max-height: none; min-height: 0; }
+  .scene { --z: 3.4; --ty: 70%; aspect-ratio: 3 / 4; max-height: none; min-height: 0; }
   .bar { flex-wrap: wrap; gap: 8px; margin-top: -26px; padding: 8px; border-radius: 18px; }
   .bar-left { order: 1; }
   .bar-right { order: 2; margin-left: auto; }
