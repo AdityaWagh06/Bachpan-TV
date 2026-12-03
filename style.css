@@ -66,7 +66,7 @@ button { font-family: inherit; }
 /* ---------- hero ---------- */
 .hero { text-align: center; padding: 56px 0 34px; }
 .hero h1 {
-  margin: 0; font: 600 clamp(46px, 8.5vw, 96px)/.98 var(--serif);
+  margin: 0 auto; max-width: 900px; font: 600 clamp(40px, 7.5vw, 84px)/1 var(--serif); text-wrap: balance;
   letter-spacing: -.035em; color: var(--text);
 }
 .hero h1 em { font-style: italic; font-weight: 500; color: var(--muted); }
