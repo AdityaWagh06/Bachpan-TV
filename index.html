@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bachpan TV · Remember these?</title>
+  <meta name="description" content="Takeshi's Castle, Man vs Wild, Doraemon, Shinchan, Oggy, Shaktimaan. An old TV that plays the shows we grew up on in India.">
+  <meta property="og:title" content="Bachpan TV · Remember these?">
+  <meta property="og:description" content="Takeshi's Castle, Man vs Wild, Doraemon, Shinchan, Oggy, Shaktimaan. Flip the channel.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <!-- Vercel Web Analytics: cookieless visitor count, turn it on in the Vercel dashboard (404s harmlessly elsewhere) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <nav class="top">
+    <span class="logo">📺 Bachpan TV</span>
+    <!-- TODO: put the Razorpay payment page link here (the footer button copies it) -->
+    <a class="coffee" id="coffee" href="#" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>Remember these?</h1>
+      <p>Takeshi's Castle. Man vs Wild. Doraemon. Shinchan. Oggy. Shaktimaan.<br>Your childhood TV is on. Flip the channel.</p>
+    </header>
+
+    <div class="set">
+      <div class="tv">
+        <div class="screen" id="screen">
+          <div id="player"></div>
+          <canvas id="static" width="160" height="120" aria-hidden="true"></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+          <div class="osd" aria-live="polite">
+            <div class="osd-ch" id="osdCh">CH 01</div>
+            <div class="osd-show" id="osdShow"></div>
+          </div>
+          <button class="sound" id="sound" hidden><span>🔊 Tap for sound</span></button>
+          <button class="power-on" id="powerOn" hidden><span>▶</span> Turn on the TV</button>
+        </div>
+        <div class="tv-bottom">
+          <span class="brand">BACHPAN</span>
+          <span class="display" id="display">CH 01</span>
+          <span class="led" id="led"></span>
+        </div>
+      </div>
+
+      <div class="remote" aria-label="Remote control">
+        <div class="r-top">
+          <button id="btnMute" title="Sound on/off (M)">🔇</button>
+          <button id="btnPower" class="r-power" title="Power (P)">⏻</button>
+        </div>
+        <div class="r-keys" id="keys"></div>
+        <div class="r-row">
+          <button id="chUp" title="Channel up (↑)">CH ▲</button>
+          <button id="chDown" title="Channel down (↓)">CH ▼</button>
+        </div>
+        <button id="flip" class="r-big" title="Next show (→)">Flip ⏭</button>
+        <button id="surprise" class="r-big r-red" title="Surprise me (S)">🎲 Surprise me</button>
+      </div>
+    </div>
+
+    <p class="caption" id="caption"></p>
+
+    <section>
+      <h2>The ones everyone remembers</h2>
+      <div class="cards hits" id="hits"></div>
+    </section>
+
+    <section>
+      <h2>More channels</h2>
+      <div id="more"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="coffee" id="coffee2" href="#" target="_blank" rel="noopener">☕ Liked it? Buy me a coffee</a>
+    <p class="fine">All videos play through YouTube's own player and belong to their uploaders. No ads, no cookies, no login.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
