@@ -17,6 +17,8 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="waves" aria-hidden="true"></canvas>
   <nav class="top">
     <span class="logo"><i class="logo-dot"></i>Bachpan TV</span>
     <!-- Support link (the footer button copies it) -->
@@ -25,7 +27,7 @@
 
   <main>
     <header class="hero">
-      <p class="eyebrow"><i class="live"></i> On air now · 7 channels · 70+ shows</p>
+      <p class="eyebrow glass"><i class="live"></i> On air now · 7 channels · 70+ shows</p>
       <h1>Remember <em>these?</em></h1>
       <p class="lede">Takeshi's Castle. Man vs Wild. Doraemon. Shinchan. Oggy. Shaktimaan.<br>Your childhood TV is on. Flip the channel.</p>
     </header>
@@ -50,7 +52,7 @@
         </div>
       </div>
 
-      <div class="remote" aria-label="Remote control">
+      <div class="remote glass" aria-label="Remote control">
         <div class="r-top">
           <button id="btnMute" title="Sound on/off (M)">🔇</button>
           <button id="btnPower" class="r-power" title="Power (P)">⏻</button>
@@ -65,15 +67,15 @@
       </div>
     </div>
 
-    <p class="caption" id="caption"></p>
+    <p class="caption glass" id="caption"></p>
 
-    <section>
+    <section class="panel glass">
       <p class="label">Fan favourites</p>
       <h2>The ones everyone remembers</h2>
       <div class="cards hits" id="hits"></div>
     </section>
 
-    <section>
+    <section class="panel glass">
       <p class="label">Keep flipping</p>
       <h2>More channels</h2>
       <div id="more"></div>
@@ -85,6 +87,7 @@
     <p class="fine">All videos play through YouTube's own player and belong to their uploaders. No ads, no cookies, no login.</p>
   </footer>
 
+  <script src="waves.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
