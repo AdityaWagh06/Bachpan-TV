@@ -7,7 +7,7 @@ Plain HTML/CSS/JS, no build step, no backend, no cookies. Visitor count via Verc
 - `node verify.mjs`: checks every ID is unique and embeddable (YouTube oEmbed returns 200). Run it before each deploy.
 - Run locally: `python -m http.server 5173` then open http://127.0.0.1:5173 (it needs a server because it fetches `videos.json`).
 - Controls: ↑/↓ channel, → next show, ← previous, 1–7 channel, M mute, S surprise, P power. Share a channel with `#<channel>-<show>`, e.g. `/#1-2`.
-- Put the Razorpay payment page link in `index.html` (the `TODO` on the navbar button); the footer button copies it.
+- Support link (Razorpay.me) is on the navbar button in `index.html`; the footer button copies it.
 
 ## Deploy (free)
 Netlify Drop: drag this folder onto https://app.netlify.com/drop. Done.
