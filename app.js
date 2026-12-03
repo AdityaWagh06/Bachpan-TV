@@ -49,9 +49,13 @@ function showOsd(text) {
 }
 function render() {
   const c = channels[ch], v = c.videos[pos[ch]];
-  $('display').textContent = `CH ${String(c.num).padStart(2, '0')} · ${c.name.toUpperCase()}`;
+  $('display').textContent = `CH ${String(c.num).padStart(2, '0')}`;
   $('caption').textContent = `“${v.caption}” · ${v.show} (${v.years})`;
-  document.querySelectorAll('#keys button').forEach(b => b.classList.toggle('active', +b.dataset.ch === c.num));
+  document.querySelectorAll('#keys button').forEach(b => {
+    const on = +b.dataset.ch === c.num;
+    b.classList.toggle('active', on);
+    if (on) $('keys').scrollTo({ left: b.offsetLeft - $('keys').offsetLeft - 8, behavior: 'smooth' });
+  });
   document.querySelectorAll('.card').forEach(b => {
     const now = b.dataset.id === v.youtubeId;
     b.classList.toggle('playing', now);
@@ -110,7 +114,7 @@ function buildCards() {
   });
   channels.forEach(c => {
     const b = document.createElement('button');
-    b.textContent = c.num; b.dataset.ch = c.num; b.title = c.name;
+    b.innerHTML = `<b>${String(c.num).padStart(2, '0')}</b> `; b.append(c.name); b.dataset.ch = c.num; b.title = c.name;
     b.onclick = () => { unmute(); tune(c.num - 1, pos[c.num - 1]); };
     $('keys').append(b);
   });

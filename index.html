@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Did We Forget Our Favourites?</title>
+  <title>Did We Forget the OGs?</title>
   <meta name="description" content="Takeshi's Castle, Man vs Wild, Doraemon, Shinchan, Oggy, Shaktimaan. An old TV that plays the shows we grew up on in India.">
-  <meta property="og:title" content="Did We Forget Our Favourites?">
+  <meta property="og:title" content="Did We Forget the OGs?">
   <meta property="og:description" content="Takeshi's Castle, Man vs Wild, Doraemon, Shinchan, Oggy, Shaktimaan. Flip the channel.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
   <!-- Bunny Fonts: privacy-friendly Google Fonts mirror (no cookies, no IP logging) -->
@@ -19,19 +19,21 @@
 <body>
   <canvas id="waves" aria-hidden="true"></canvas>
   <nav class="top">
-    <span class="logo"><i class="logo-dot"></i>Did we forget?</span>
+    <span class="logo"><i class="logo-dot"></i>Did we forget the OGs?</span>
     <!-- Support link (the footer button copies it) -->
     <a class="coffee" id="coffee" href="https://razorpay.me/@Aditya" target="_blank" rel="noopener">☕ Buy me a coffee</a>
   </nav>
 
   <main>
     <header class="hero">
-      <h1>Did we forget our <em>favourites?</em></h1>
-      <p class="lede">Takeshi's Castle. Man vs Wild. Doraemon. Shinchan. Oggy. Shaktimaan.<br>Full episodes, real channels, one remote. Flip the channel or pick a show below.</p>
+      <h1>Did we forget the <em>OGs?</em></h1>
+      <p class="lede">Takeshi's Castle. Man vs Wild. Doraemon. Shinchan. Oggy. Shaktimaan.<br>Full episodes on the old TV. Switch channels or pick a show below.</p>
     </header>
 
-    <div class="set">
-      <div class="tv">
+    <!-- The room photo; the player sits exactly on the TV's glass (positions are % of the photo) -->
+    <div class="scene">
+      <div class="stage">
+        <img class="room" src="room.webp" alt="A 2000s Indian living room with an old CRT TV on a wooden cabinet" width="1672" height="941" fetchpriority="high">
         <div class="screen" id="screen">
           <div id="player"></div>
           <canvas id="static" width="160" height="120" aria-hidden="true"></canvas>
@@ -40,28 +42,24 @@
             <div class="osd-ch" id="osdCh">CH 01</div>
             <div class="osd-show" id="osdShow"></div>
           </div>
-          <button class="sound" id="sound" hidden><span>Tap for sound</span></button>
-          <button class="power-on" id="powerOn" hidden><span>▶</span> Turn on the TV</button>
-        </div>
-        <div class="tv-bottom">
-          <span class="brand">FAVOURITES</span>
-          <span class="display" id="display">CH 01</span>
-          <span class="led" id="led"></span>
+          <button class="sound" id="sound" hidden aria-label="Turn sound on"><span>Tap for sound</span></button>
+          <button class="power-on" id="powerOn" hidden>Turn on</button>
         </div>
       </div>
+    </div>
 
-      <div class="remote glass" aria-label="Remote control">
-        <div class="r-top">
-          <button id="btnMute" title="Sound on/off (M)">🔇</button>
-          <button id="btnPower" class="r-power" title="Power (P)">⏻</button>
-        </div>
-        <div class="r-keys" id="keys"></div>
-        <div class="r-row">
-          <button id="chUp" title="Channel up (↑)">CH ▲</button>
-          <button id="chDown" title="Channel down (↓)">CH ▼</button>
-        </div>
-        <button id="flip" class="r-big" title="Next show (→)">Next show →</button>
-        <button id="surprise" class="r-big r-accent" title="Surprise me (S)">Surprise me</button>
+    <div class="bar glass" aria-label="Channels">
+      <div class="bar-left">
+        <button id="btnPower" class="b-power" title="Power (P)" aria-label="Power"><i class="led" id="led"></i></button>
+        <button id="btnMute" title="Sound on/off (M)">🔇</button>
+        <span class="display" id="display">CH 01</span>
+      </div>
+      <div class="chips" id="keys"></div>
+      <div class="bar-right">
+        <button id="chDown" title="Previous channel (↓)" aria-label="Previous channel">CH −</button>
+        <button id="chUp" title="Next channel (↑)" aria-label="Next channel">CH +</button>
+        <button id="flip" title="Next show (→)">Next show</button>
+        <button id="surprise" class="b-accent" title="Surprise me (S)">Surprise me</button>
       </div>
     </div>
 

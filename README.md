@@ -1,4 +1,4 @@
-# Did We Forget Our Favourites?
+# Did We Forget the OGs?
 
 An old CRT TV that plays the shows Indian kids grew up on (2000s–2010s). It starts muted on "Nostalgia Hits"; one tap turns sound on.
 Plain HTML/CSS/JS, no build step, no backend, no cookies. Visitor count via Vercel Web Analytics (cookieless). Every video is a YouTube embed (youtube-nocookie.com).
